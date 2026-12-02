@@ -159,7 +159,8 @@ const fetchFraBackend = async (
   });
 
   if (!response.ok) {
-    logger.error(
+    const logLevel = response.status === 404 ? 'warn' : 'error';
+    logger[logLevel](
       `Http feil med status ${response.status} ved henting av data fra ${url}`,
     );
     throw new Error();

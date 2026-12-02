@@ -9,6 +9,7 @@ vi.mock('@utils/server/urls.ts', () => ({
 vi.mock('@utils/logger.ts', () => ({
   default: {
     error: vi.fn(),
+    warn: vi.fn(),
   },
 }));
 
