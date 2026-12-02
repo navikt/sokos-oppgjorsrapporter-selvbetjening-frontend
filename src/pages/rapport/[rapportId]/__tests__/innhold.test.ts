@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GET } from '../innhold';
 import { exchangeCitizenToken } from '@utils/server/token.ts';
+import logger from '@utils/logger.ts';
 
 vi.mock('@utils/server/urls.ts', () => ({
   oppgjorsrapporterApiUrl: 'http://mock-api.com/rapporter',
@@ -9,6 +10,7 @@ vi.mock('@utils/server/urls.ts', () => ({
 vi.mock('@utils/logger.ts', () => ({
   default: {
     error: vi.fn(),
+    warn: vi.fn(),
   },
 }));
 
@@ -35,6 +37,7 @@ const createMockContext = (overrides: {
 
 describe('GET /rapport/[rapportId]/innhold', () => {
   beforeEach(() => {
+    vi.clearAllMocks();
     vi.mocked(exchangeCitizenToken).mockResolvedValue('mocked-tokenx-token');
   });
 
@@ -143,6 +146,9 @@ describe('GET /rapport/[rapportId]/innhold', () => {
 
     const response = await GET(ctx);
 
+    expect(logger.warn).toHaveBeenCalledOnce();
+    expect(logger.error).not.toHaveBeenCalledOnce();
+
     expect(response.status).toBe(404);
   });
 
@@ -156,6 +162,9 @@ describe('GET /rapport/[rapportId]/innhold', () => {
     });
 
     const response = await GET(ctx);
+
+    expect(logger.error).toHaveBeenCalledOnce();
+    expect(logger.warn).not.toHaveBeenCalledOnce();
 
     expect(response.status).toBe(500);
   });

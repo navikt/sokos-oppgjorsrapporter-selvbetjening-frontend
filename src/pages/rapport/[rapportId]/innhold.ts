@@ -42,7 +42,8 @@ export const GET: APIRoute = async ({ url, params, locals }) => {
     });
 
     if (!response.ok) {
-      logger.error(
+      const logLevel = response.status === 404 ? 'warn' : 'error';
+      logger[logLevel](
         `Http feil med status ${response.status} ved henting av rapport innhold for id=${id} og type=${type}`,
       );
 
