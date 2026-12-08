@@ -4,3 +4,5 @@ allowBuilds:
 
 minimumReleaseAge: 10080 # 7 dager
 
+minimumReleaseAgeExclude:
+  - '@navikt/nav-dekoratoren-moduler@5.0.0'
