@@ -36,7 +36,7 @@ spec:
     outbound:
       rules:
         - application: nav-dekoratoren
-          namespace: personbruker
+          namespace: navno
         - application: sokos-oppgjorsrapporter
   ingresses:
     - "https://www.nav.no/oppgjorsrapporter"
